@@ -326,10 +326,14 @@ export default function Home() {
             </div>
 
             <div className="carte lg:col-span-2 p-7 md:p-9 flex flex-col">
-              <div className="flex items-center gap-3">
-                <span className="avatar" data-teinte="rose" style={{ width: 48, height: 48, flexBasis: 48, fontSize: 15 }} aria-hidden="true">
-                  CV
-                </span>
+              <div className="flex items-center gap-4">
+                <img
+                  src="/images/clement-vierling.webp"
+                  width="480" height="480"
+                  alt="Clément Vierling"
+                  className="shrink-0 object-cover"
+                  style={{ width: 96, height: 96, borderRadius: 22, boxShadow: '0 10px 24px -10px rgba(15,23,42,.35)' }}
+                />
                 <span>
                   <span className="block text-lg font-extrabold">Clément Vierling</span>
                   <span className="block text-sm texte-3">ImmoPilot · La Wantzenau</span>
