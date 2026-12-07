@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
 import '../site.css'
@@ -73,6 +73,38 @@ const bandeau = [
   'Rien de plus à remplir',
 ]
 
+// Notifications qui défilent autour du téléphone (exemples fictifs)
+const notifications = [
+  { titre: '3 anciens contacts correspondent', texte: 'Nouveau 3 pièces à Hœrdt. Voir qui appeler.', heure: '7:45' },
+  { titre: 'Nouvelle demande Leboncoin', texte: 'Brouillon de réponse prêt pour Julie R.', heure: '21:12' },
+  { titre: 'Vendeur à relancer', texte: 'Estimation à Brumath il y a 3 mois, sans nouvelles.', heure: '8:30' },
+  { titre: 'Baisse de prix publiée', texte: 'Maison à Brumath : 2 acquéreurs à prévenir.', heure: '7:46' },
+]
+
+function Notif({ n, className, style }) {
+  return (
+    <div className={`notif ${className}`} style={style} role="img" aria-label={`Notification : ${n.titre}. ${n.texte}`}>
+      <img src="/favicon.png" alt="" aria-hidden="true" width="34" height="34" className="shrink-0" style={{ width: 34, height: 34, borderRadius: 9 }} />
+      <span className="min-w-0">
+        <span className="flex justify-between text-[11px] font-semibold" style={{ color: '#64748B' }}>
+          <span>ImmoPilot</span><span>{n.heure}</span>
+        </span>
+        <span className="block text-[14px] font-extrabold leading-snug mt-0.5">{n.titre}</span>
+        <span className="block text-[12.5px] leading-snug" style={{ color: '#475569' }}>{n.texte}</span>
+      </span>
+    </div>
+  )
+}
+
+// Titre révélé mot par mot
+function MotsAnimes({ texte, depart = 0, className = '' }) {
+  return texte.split(' ').map((m, i) => (
+    <span key={i} className={`mot ${className}`} style={{ '--delai': `${depart + i * 70}ms` }}>
+      {m}{' '}
+    </span>
+  ))
+}
+
 function IconeTel() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -112,7 +144,27 @@ function useAnimations(telRef) {
     }
     window.addEventListener('scroll', auScroll, { passive: true })
     auScroll()
-    return () => { io.disconnect(); window.removeEventListener('scroll', auScroll); cancelAnimationFrame(raf) }
+
+    // Téléphone qui suit la souris + reflet lumineux sur les cartes (ordinateur seulement)
+    const auMouvement = (e) => {
+      if (window.innerWidth < 1024) return
+      const incl = document.querySelector('.inclinaison')
+      if (incl) {
+        const r = incl.getBoundingClientRect()
+        const dx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth
+        const dy = (e.clientY - (r.top + r.height / 2)) / window.innerHeight
+        incl.style.setProperty('--ry', `${dx * 18}deg`)
+        incl.style.setProperty('--rx', `${dy * -12}deg`)
+      }
+      const carte = e.target.closest && e.target.closest('.projecteur')
+      if (carte) {
+        const r = carte.getBoundingClientRect()
+        carte.style.setProperty('--mx', `${e.clientX - r.left}px`)
+        carte.style.setProperty('--my', `${e.clientY - r.top}px`)
+      }
+    }
+    window.addEventListener('pointermove', auMouvement, { passive: true })
+    return () => { io.disconnect(); window.removeEventListener('scroll', auScroll); window.removeEventListener('pointermove', auMouvement); cancelAnimationFrame(raf) }
   }, [telRef])
 }
 
@@ -121,6 +173,14 @@ export default function Home() {
   const palette = 'menthe'
   const telRef = useRef(null)
   useAnimations(telRef)
+  const [tour, setTour] = useState(0)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => setTour((v) => v + 1), 3400)
+    return () => clearInterval(t)
+  }, [])
+  const notifHaut = notifications[tour % notifications.length]
+  const notifBas = notifications[(tour + 2) % notifications.length]
 
   return (
     <div className="site min-h-screen" data-palette={palette}>
@@ -137,8 +197,12 @@ export default function Home() {
         {/* ── 1. Accroche sombre ───────────────────────────────────── */}
         <section className="clair-hero">
           <div className="grille-fond" aria-hidden="true" />
-          <div className="halo" aria-hidden="true" style={{ width: 520, height: 520, right: '8%', top: '10%', background: 'var(--h-halo-1)' }} />
-          <div className="halo" aria-hidden="true" style={{ width: 380, height: 380, right: '28%', bottom: '-10%', background: 'var(--h-halo-2)' }} />
+          <div className="aurore" aria-hidden="true">
+            <span className="tache t1" /><span className="tache t2" /><span className="tache t3" /><span className="tache t4" />
+          </div>
+          <div className="particules" aria-hidden="true">
+            {Array.from({ length: 14 }).map((_, i) => <span key={i} style={{ '--i': i }} />)}
+          </div>
 
           <div className="enveloppe relative grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center pt-14 md:pt-24 pb-20 md:pb-28">
             <div className="lg:col-span-7">
@@ -146,16 +210,16 @@ export default function Home() {
                 <span className="pastille-point" aria-hidden="true" />
                 Petites agences indépendantes du Bas-Rhin
               </span>
-              <h1 className="mt-7 text-[clamp(2.6rem,6.2vw,5rem)] entree" style={{ '--delai': '100ms', lineHeight: 1.02 }}>
-                Moins de temps sur le suivi.{' '}
-                <span className="texte-degrade">Plus de temps pour vendre.</span>
+              <h1 className="mt-7 text-[clamp(2.6rem,6.2vw,5rem)]" style={{ lineHeight: 1.02 }}>
+                <MotsAnimes texte="Moins de temps sur le suivi." depart={100} />
+                <MotsAnimes texte="Plus de temps pour vendre." depart={480} className="texte-degrade surligne" />
               </h1>
-              <p className="mt-7 text-lg md:text-xl max-w-xl entree h-texte-2" style={{ '--delai': '200ms' }}>
+              <p className="mt-7 text-lg md:text-xl max-w-xl entree h-texte-2" style={{ '--delai': '850ms' }}>
                 Je prends en charge les tâches qui vous prennent du temps sans faire vendre,
                 à partir de ce que vous utilisez déjà. Rien de plus à remplir.
               </p>
-              <div className="mt-10 flex flex-col sm:flex-row gap-3 entree" style={{ '--delai': '300ms' }}>
-                <a href={TEL_LIEN} className="btn btn-plein" style={{ padding: '16px 24px' }}>
+              <div className="mt-10 flex flex-col sm:flex-row gap-3 entree" style={{ '--delai': '1000ms' }}>
+                <a href={TEL_LIEN} className="btn btn-plein brillance" style={{ padding: '16px 24px' }}>
                   <IconeTel /> Appeler Clément · {TEL}
                 </a>
                 <a href={MAIL_LIEN} className="btn btn-clair" style={{ padding: '16px 24px' }}>
@@ -167,6 +231,7 @@ export default function Home() {
             {/* Téléphone avec l'écran réel de l'outil (données fictives) */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
               <figure className="relative entree" style={{ '--delai': '250ms' }}>
+                <div className="inclinaison">
                 <div ref={telRef} className="telephone" style={{ transform: 'rotate(-2deg)' }}>
                   <div className="ecran">
                     <div className="ilot" aria-hidden="true" />
@@ -185,17 +250,10 @@ export default function Home() {
                     <div className="reflet" aria-hidden="true" />
                   </div>
                 </div>
-
-                <div className="notif -left-3 sm:-left-24 top-24" role="img" aria-label="Notification : 3 anciens contacts correspondent au 3 pièces à Hœrdt">
-                  <img src="/favicon.png" alt="" aria-hidden="true" width="34" height="34" className="shrink-0" style={{ width: 34, height: 34, borderRadius: 9 }} />
-                  <span className="min-w-0">
-                    <span className="flex justify-between text-[11px] font-semibold" style={{ color: '#64748B' }}>
-                      <span>ImmoPilot</span><span>7:45</span>
-                    </span>
-                    <span className="block text-[14px] font-extrabold leading-snug mt-0.5">3 anciens contacts correspondent</span>
-                    <span className="block text-[12.5px] leading-snug" style={{ color: '#475569' }}>Nouveau 3 pièces à Hœrdt. Voir qui appeler.</span>
-                  </span>
                 </div>
+
+                <Notif key={`h${tour}`} n={notifHaut} className="notif-cycle -left-3 sm:-left-24 top-24" />
+                <Notif key={`b${tour}`} n={notifBas} className="notif-cycle hidden sm:flex -right-10 bottom-28" style={{ animationDelay: '350ms' }} />
                 <figcaption className="mt-6 text-xs text-center h-texte-3">
                   Écran réel, agence et contacts fictifs.
                 </figcaption>
@@ -228,7 +286,7 @@ export default function Home() {
             {taches.map((t, i) => (
               <article
                 key={t.titre}
-                className="carte carte-hover p-7 md:p-8"
+                className="carte carte-hover projecteur p-7 md:p-8"
                 data-teinte={t.teinte}
                 data-apparait
                 style={{ '--delai': `${i * 90}ms` }}
@@ -255,7 +313,7 @@ export default function Home() {
                 Le genre de vente qu'on rate sans s'en rendre compte.
               </p>
             </div>
-            <ol className="lg:col-span-3 flex flex-col gap-3">
+            <ol className="lg:col-span-3 flex flex-col gap-3 ligne-etapes" data-apparait>
               {[
                 ['Il y a six mois', 'Un couple visite un 3 pièces à Hœrdt. Le bien ne leur convient pas, ils ne donnent plus de nouvelles.'],
                 ['Ce matin', 'Vous rentrez un nouveau 3 pièces à Hœrdt.'],
@@ -290,7 +348,7 @@ export default function Home() {
             {principes.map((p, i) => (
               <div
                 key={p.titre}
-                className="carte carte-hover p-7 md:p-8"
+                className="carte carte-hover projecteur p-7 md:p-8"
                 data-teinte={p.teinte}
                 data-apparait
                 style={{ '--delai': `${i * 100}ms` }}
