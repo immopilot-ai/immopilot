@@ -88,3 +88,55 @@
   .btn, .carte-hover { transition: none; }
   .btn:hover, .carte-hover:hover { transform: none; }
 }
+
+/* ── Refonte v2 : contraste, téléphone réaliste, animations ── */
+.texte-2 { color: #334155; }
+.sombre { background: #070B16; color: #fff; position: relative; overflow: hidden; }
+.halo { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+.grille-fond { position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%);
+          mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%); }
+.texte-degrade { background: linear-gradient(100deg, #A5B4FC 0%, #C084FC 45%, #F0ABFC 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.btn-fantome { color: #fff; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.04); }
+.btn-fantome:hover { background: rgba(255,255,255,.1); }
+.pastille-sombre { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #CBD5E1; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 6px 14px 6px 10px; }
+.barre-site.barre-sombre { background: rgba(7,11,22,.94); border-bottom-color: rgba(255,255,255,.08); }
+.barre-sombre .marque { color: #fff; }
+.barre-sombre .marque-sous { color: #94A3B8; }
+
+/* Téléphone */
+.telephone { position: relative; width: 300px; aspect-ratio: 9 / 19.3; border-radius: 52px; padding: 11px;
+  background: linear-gradient(145deg, #3B3F4A 0%, #15171C 40%, #2A2D35 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18), inset 0 0 0 5px #0A0B0E, 0 50px 100px -30px rgba(0,0,0,.8), 0 30px 60px -30px rgba(99,102,241,.55); }
+.telephone::before, .telephone::after { content: ""; position: absolute; width: 3px; border-radius: 2px; background: #2A2D35; }
+.telephone::before { left: -3px; top: 120px; height: 64px; box-shadow: 0 -52px 0 -6px #2A2D35; }
+.telephone::after { right: -3px; top: 150px; height: 92px; }
+.ecran { position: relative; width: 100%; height: 100%; border-radius: 42px; overflow: hidden; background: #F4F5FA; }
+.ecran img { display: block; width: 100%; height: auto; margin-top: 40px; }
+.ilot { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 96px; height: 28px; border-radius: 20px; background: #000; z-index: 3; }
+.statut { position: absolute; top: 0; left: 0; right: 0; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 26px 0 30px; font-size: 13px; font-weight: 700; color: #0F172A; z-index: 2; background: #F4F5FA; }
+.reflet { position: absolute; inset: 0; border-radius: 42px; background: linear-gradient(115deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 35%); pointer-events: none; z-index: 4; }
+
+/* Notification qui glisse */
+.notif { position: absolute; z-index: 5; width: 290px; display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 20px;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #0F172A;
+  box-shadow: 0 24px 50px -16px rgba(0,0,0,.55); animation: notif-entree .8s cubic-bezier(.2,.8,.2,1) 1s both, flotte 6s ease-in-out 2s infinite; }
+@keyframes notif-entree { from { opacity: 0; transform: translateY(-18px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes flotte { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* Apparition au défilement */
+.js [data-apparait] { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: var(--delai, 0ms); }
+.js [data-apparait].visible { opacity: 1; transform: none; }
+.entree { animation: entree .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--delai, 0ms); }
+@keyframes entree { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* Bande défilante */
+.defile { display: flex; width: max-content; animation: defile 38s linear infinite; }
+@keyframes defile { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .notif, .entree, .defile { animation: none; }
+  .js [data-apparait] { opacity: 1; transform: none; transition: none; }
+}
