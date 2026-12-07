@@ -117,10 +117,8 @@ function useAnimations(telRef) {
 }
 
 export default function Home() {
-  // Palette choisie (aperçu) : ?palette=soleil | menthe | ciel
-  const palettes = ['soleil', 'menthe', 'ciel']
-  const demandee = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('palette') : null
-  const palette = palettes.includes(demandee) ? demandee : 'soleil'
+  // Palette retenue par Clément le 7 déc. 2026
+  const palette = 'menthe'
   const telRef = useRef(null)
   useAnimations(telRef)
 
