@@ -253,7 +253,7 @@ export default function Home() {
                 </div>
 
                 <Notif key={`h${tour}`} n={notifHaut} className="notif-cycle -left-3 sm:-left-24 top-24" />
-                <Notif key={`b${tour}`} n={notifBas} className="notif-cycle hidden sm:flex -right-10 bottom-28" style={{ animationDelay: '350ms' }} />
+                <Notif key={`b${tour}`} n={notifBas} className="notif-cycle -right-3 sm:-right-10 bottom-28" style={{ animationDelay: '350ms' }} />
                 <figcaption className="mt-6 text-xs text-center h-texte-3">
                   Écran réel, agence et contacts fictifs.
                 </figcaption>
