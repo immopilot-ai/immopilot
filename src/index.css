@@ -9,6 +9,7 @@
 
   body {
     @apply bg-blanc text-encre font-corps font-light antialiased;
+    background: #F4F5FA;
   }
 
   h1, h2, h3, h4 {

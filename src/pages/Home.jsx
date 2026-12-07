@@ -1,72 +1,97 @@
 import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
+import '../site.css'
 
 const TEL = '07 67 50 45 62'
 const TEL_LIEN = 'tel:+33767504562'
 const MAIL = 'clement@immopilot-ia.fr'
 const MAIL_LIEN =
-  'mailto:clement@immopilot-ia.fr?subject=' + encodeURIComponent('15 minutes à l\'agence')
-
-// Petit libellé en capitales, utilisé en tête de chaque section
-function Etiquette({ children, clair = false }) {
-  return (
-    <p
-      className={`font-corps font-medium uppercase tracking-[0.18em] text-xs mb-6 ${
-        clair ? 'text-ardoise-pale' : 'text-ardoise'
-      }`}
-    >
-      {children}
-    </p>
-  )
-}
+  'mailto:clement@immopilot-ia.fr?subject=' + encodeURIComponent("15 minutes à l'agence")
 
 const taches = [
   {
+    teinte: 'indigo',
     titre: 'Les demandes Leboncoin',
     texte:
-      'Elles arrivent le soir, le week-end, entre deux visites. Il faut répondre vite, puis noter qui cherche quoi. La deuxième partie saute souvent.',
+      "Elles arrivent le soir, le week-end, entre deux visites. Il faut répondre vite, puis noter qui cherche quoi. La deuxième partie saute souvent.",
   },
   {
+    teinte: 'rose',
     titre: 'Les acquéreurs perdus de vue',
     texte:
-      'Quelqu\'un visite, ne donne plus de nouvelles, et six mois plus tard le bien qu\'il lui fallait rentre. Personne ne pense à le rappeler.',
+      "Quelqu'un visite, ne donne plus de nouvelles, et six mois plus tard le bien qu'il lui fallait rentre. Personne ne pense à le rappeler.",
   },
   {
+    teinte: 'orange',
     titre: 'Les vendeurs estimés non relancés',
     texte:
       'Une estimation, un « on vous recontacte », puis plus rien. Ce sont des mandats possibles qui partent chez le voisin.',
   },
   {
-    titre: 'Le suivi des dossiers jusqu\'à l\'acte',
+    teinte: 'ciel',
+    titre: "Le suivi des dossiers jusqu'à l'acte",
     texte:
-      'Pièces à réclamer, dates à surveiller, notaire et banque à relancer. Du temps passé à vérifier plutôt qu\'à vendre.',
+      "Pièces à réclamer, dates à surveiller, notaire et banque à relancer. Du temps passé à vérifier plutôt qu'à vendre.",
   },
 ]
 
 const principes = [
   {
+    teinte: 'indigo',
     titre: 'Je pars de ce que vous utilisez déjà',
     texte:
       'Votre boîte mail, votre logiciel (Modelo, Netty, Hektor…), votre fichier Excel ou votre site. Rien de plus à remplir, aucun écran de plus à ouvrir.',
+    picto: (
+      <path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    ),
   },
   {
+    teinte: 'emeraude',
     titre: 'Vous gardez la main',
     texte:
       'Vous recevez des alertes et des brouillons de réponse dans votre boîte mail. Rien ne part à vos clients sans votre accord.',
+    picto: (
+      <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    ),
   },
   {
+    teinte: 'rose',
     titre: 'Un interlocuteur, pas un support',
     texte:
-      'J\'habite à La Wantzenau. Je viens à l\'agence, je regarde comment vous travaillez, et vous m\'appelez directement si quelque chose ne va pas.',
+      "J'habite à La Wantzenau. Je viens à l'agence, je regarde comment vous travaillez, et vous m'appelez directement si quelque chose ne va pas.",
+    picto: (
+      <>
+        <circle cx="12" cy="8.5" r="3.5" stroke="currentColor" strokeWidth="2" />
+        <path d="M5 19.5c1.2-3.2 3.9-5 7-5s5.8 1.8 7 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </>
+    ),
   },
 ]
 
+// Exemple fictif affiché dans l'aperçu de l'accroche
+const contacts = [
+  { initiales: 'ML', nom: 'M. et Mme L.', detail: "Ont visité un 3 pièces à Hœrdt en mars", badge: 'Visite', teinte: 'rose' },
+  { initiales: 'JR', nom: 'Julie R.', detail: 'Demande Leboncoin · budget 240 000 €', badge: 'Leboncoin', teinte: 'indigo' },
+  { initiales: 'KB', nom: 'Karim B.', detail: 'Cherche un 3 pièces, secteur Hœrdt', badge: 'Fichier', teinte: 'ciel' },
+]
+
+function IconeTel() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M5 4h3l2 5-2.5 1.5a11 11 0 005 5L14 13l5 2v3a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"
+        stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 export default function Home() {
   return (
-    <>
+    <div className="site min-h-screen">
       <a
         href="#contenu-principal"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] bg-ardoise text-blanc px-4 py-2 font-corps font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] btn btn-plein"
       >
         Aller au contenu
       </a>
@@ -75,115 +100,118 @@ export default function Home() {
 
       <main id="contenu-principal">
         {/* ── 1. Accroche ─────────────────────────────────────────── */}
-        <section className="border-b border-encre/10">
-          <div className="conteneur grid lg:grid-cols-12 gap-12 lg:gap-10 py-16 md:py-24 lg:py-28">
-            <div className="lg:col-span-7">
-              <Etiquette>Petites agences indépendantes · Bas-Rhin</Etiquette>
-              <h1 className="text-[clamp(2.5rem,5vw,4rem)] leading-[1.04] text-encre">
-                Moins de temps sur le suivi.{' '}
-                <span className="text-ardoise">Plus de temps pour vendre.</span>
-              </h1>
-              <p className="mt-8 text-lg md:text-xl leading-relaxed text-encre/75 max-w-xl">
-                Je prends en charge les tâches qui vous prennent du temps sans faire
-                vendre, à partir de ce que vous utilisez déjà. Rien de plus à remplir.
-              </p>
-              <div className="mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4">
-                <a
-                  href={TEL_LIEN}
-                  className="inline-flex justify-center items-center font-corps font-medium bg-encre text-blanc px-7 py-4 hover:bg-ardoise transition-colors"
-                >
-                  Appeler Clément · {TEL}
-                </a>
-                <a
-                  href={MAIL_LIEN}
-                  className="inline-flex justify-center items-center font-corps font-medium border border-encre text-encre px-7 py-4 hover:bg-encre hover:text-blanc transition-colors"
-                >
-                  M'écrire
-                </a>
-              </div>
-            </div>
-
-            {/* Exemple d'alerte reçue le matin : montre le service plutôt que de le décrire */}
-            <div className="lg:col-span-5 lg:pt-4">
-              <figure className="border border-encre bg-blanc">
-                <div className="flex items-center justify-between border-b border-encre/15 px-5 py-3">
-                  <span className="font-corps font-medium text-xs uppercase tracking-[0.14em] text-encre/50">
-                    Votre boîte mail · 7h45
-                  </span>
-                  <span className="w-2 h-2 bg-ardoise" aria-hidden="true" />
-                </div>
-                <div className="px-5 pt-5 pb-6">
-                  <p className="font-corps text-sm text-encre/55">Nouveau bien : 3 pièces, Hœrdt</p>
-                  <p className="font-titre font-semibold text-2xl md:text-[1.7rem] leading-tight mt-2 text-encre">
-                    3 anciens contacts correspondent
-                  </p>
-                  <ul className="mt-5 divide-y divide-encre/10 border-t border-b border-encre/10">
-                    {[
-                      ['M. et Mme L.', 'visite d\'un 3 pièces à Hœrdt, mars'],
-                      ['Julie R.', 'demande Leboncoin, budget 240 000 €'],
-                      ['Karim B.', 'cherche 3 pièces, secteur Hœrdt'],
-                    ].map(([nom, detail]) => (
-                      <li key={nom} className="flex items-baseline justify-between gap-4 py-3">
-                        <span className="font-corps font-medium text-sm text-encre">{nom}</span>
-                        <span className="font-corps text-xs text-encre/55 text-right">{detail}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-4 font-corps text-xs text-encre/50">
-                    Coordonnées et raison du rapprochement pour chacun.
-                  </p>
-                </div>
-              </figure>
-              <figcaption className="mt-3 font-corps text-xs text-encre/45">
-                Exemple fictif d'alerte. Les noms sont inventés.
-              </figcaption>
+        <section className="enveloppe grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-center pt-12 md:pt-20 pb-16 md:pb-24">
+          <div>
+            <span className="pastille">
+              <span className="pastille-point" aria-hidden="true" />
+              Petites agences indépendantes du Bas-Rhin
+            </span>
+            <h1 className="mt-6 text-[clamp(2.3rem,5vw,3.6rem)]">
+              Moins de temps sur le suivi.{' '}
+              <span
+                style={{ background: 'var(--deg-indigo)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}
+              >
+                Plus de temps pour vendre.
+              </span>
+            </h1>
+            <p className="mt-6 text-lg md:text-xl texte-2 max-w-xl" style={{ fontWeight: 500 }}>
+              Je prends en charge les tâches qui vous prennent du temps sans faire vendre,
+              à partir de ce que vous utilisez déjà. Rien de plus à remplir.
+            </p>
+            <div className="mt-9 flex flex-col sm:flex-row gap-3">
+              <a href={TEL_LIEN} className="btn btn-plein">
+                <IconeTel /> Appeler Clément · {TEL}
+              </a>
+              <a href={MAIL_LIEN} className="btn btn-clair">
+                M'écrire
+              </a>
             </div>
           </div>
+
+          {/* Aperçu de ce que l'agence reçoit, au style de l'outil */}
+          <figure className="min-w-0">
+            <div className="carte apercu">
+              <div className="flex items-center justify-between px-1 pb-4">
+                <div>
+                  <p className="font-extrabold text-[17px] leading-tight">À appeler</p>
+                  <p className="text-xs texte-3">Ce matin, 7h45</p>
+                </div>
+                <span className="pastille" style={{ fontSize: 12 }}>
+                  <span className="pastille-point" aria-hidden="true" /> À jour
+                </span>
+              </div>
+              <div className="tuile" data-teinte="indigo">
+                <p className="text-[13px] font-semibold opacity-90">Nouveau bien · 3 pièces, Hœrdt</p>
+                <p className="mt-2 text-[34px] font-extrabold leading-none tracking-tight">3</p>
+                <p className="mt-1.5 text-[15px] font-bold">anciens contacts correspondent</p>
+              </div>
+              <ul className="mt-3 flex flex-col gap-2">
+                {contacts.map((c) => (
+                  <li key={c.nom} className="ligne-contact" data-teinte={c.teinte}>
+                    <span className="avatar" aria-hidden="true">{c.initiales}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-2">
+                        <span className="text-sm font-bold truncate">{c.nom}</span>
+                        <span className="badge hidden sm:inline">{c.badge}</span>
+                      </span>
+                      <span className="block text-xs texte-2 truncate">{c.detail}</span>
+                    </span>
+                    <span className="mini-appeler" aria-hidden="true">Appeler</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <figcaption className="mt-3 text-xs texte-3 text-center">
+              Exemple fictif. Les noms sont inventés.
+            </figcaption>
+          </figure>
         </section>
 
         {/* ── 2. Les tâches ─────────────────────────────────────────── */}
-        <section className="border-b border-encre/10">
-          <div className="conteneur py-16 md:py-24">
-            <Etiquette>Ce que je vois dans les agences</Etiquette>
-            <h2 className="text-[clamp(2rem,4vw,3rem)] leading-[1.08] max-w-3xl">
-              Quatre tâches qui prennent du temps sans faire vendre.
-            </h2>
-            <div className="mt-12 md:mt-16 grid md:grid-cols-2 border-t border-l border-encre/15">
-              {taches.map((t, i) => (
-                <article key={t.titre} className="border-r border-b border-encre/15 p-7 md:p-10">
-                  <p className="font-titre font-semibold text-ardoise text-lg">0{i + 1}</p>
-                  <h3 className="mt-4 text-2xl leading-tight">{t.titre}</h3>
-                  <p className="mt-4 leading-relaxed text-encre/70">{t.texte}</p>
-                </article>
-              ))}
-            </div>
-            <p className="mt-10 text-lg text-encre/75 max-w-2xl leading-relaxed">
-              Chaque agence a son point faible. On commence par celui qui vous coûte le
-              plus, et seulement celui-là.
-            </p>
+        <section className="enveloppe pb-16 md:pb-24">
+          <p className="etiquette">Ce que je vois dans les agences</p>
+          <h2 className="mt-3 text-[clamp(1.8rem,3.4vw,2.6rem)] max-w-3xl">
+            Quatre tâches qui prennent du temps sans faire vendre.
+          </h2>
+          <div className="mt-10 grid sm:grid-cols-2 gap-4 md:gap-5">
+            {taches.map((t, i) => (
+              <article key={t.titre} className="carte carte-hover p-6 md:p-7" data-teinte={t.teinte}>
+                <span className="num-carre">{i + 1}</span>
+                <h3 className="mt-5 text-xl">{t.titre}</h3>
+                <p className="mt-2.5 texte-2">{t.texte}</p>
+              </article>
+            ))}
           </div>
+          <p className="mt-8 text-lg font-semibold max-w-2xl">
+            Chaque agence a son point faible. On commence par celui qui vous coûte le plus,
+            et seulement celui-là.
+          </p>
         </section>
 
         {/* ── 3. L'exemple ──────────────────────────────────────────── */}
-        <section className="bg-ardoise-profonde text-blanc">
-          <div className="conteneur py-16 md:py-24 grid lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-5">
-              <Etiquette clair>Un exemple concret</Etiquette>
-              <h2 className="text-[clamp(2rem,4vw,3rem)] leading-[1.08]">
-                Le 3 pièces à Hœrdt.
-              </h2>
+        <section className="enveloppe pb-16 md:pb-24">
+          <div className="bande-sombre p-7 md:p-12 grid lg:grid-cols-5 gap-8 lg:gap-12">
+            <div className="lg:col-span-2">
+              <p className="etiquette" style={{ color: '#A5B4FC' }}>Un exemple concret</p>
+              <h2 className="mt-3 text-[clamp(1.8rem,3.4vw,2.6rem)]">Le 3 pièces à Hœrdt.</h2>
+              <p className="mt-4" style={{ color: '#94A3B8' }}>
+                Le genre de vente qu'on rate sans s'en rendre compte.
+              </p>
             </div>
-            <ol className="lg:col-span-7 border-t border-blanc/20">
+            <ol className="lg:col-span-3 flex flex-col gap-3">
               {[
                 ['Il y a six mois', 'Un couple visite un 3 pièces à Hœrdt. Le bien ne leur convient pas, ils ne donnent plus de nouvelles.'],
                 ['Ce matin', 'Vous rentrez un nouveau 3 pièces à Hœrdt.'],
                 ['Dans votre boîte mail', 'Un message : « 3 anciens contacts correspondent », avec leurs coordonnées et la raison. Vous n\'avez plus qu\'à appeler.'],
-              ].map(([quand, quoi]) => (
-                <li key={quand} className="grid sm:grid-cols-[11rem_1fr] gap-2 sm:gap-8 py-6 border-b border-blanc/20">
-                  <span className="font-corps font-medium uppercase tracking-[0.14em] text-xs text-ardoise-pale pt-1">
-                    {quand}
+              ].map(([quand, quoi], i) => (
+                <li key={quand} className="etape-sombre flex gap-4 p-5">
+                  <span className="num-carre shrink-0" data-teinte={['rose', 'orange', 'emeraude'][i]}>
+                    {i + 1}
                   </span>
-                  <span className="text-lg leading-relaxed text-blanc/85">{quoi}</span>
+                  <span>
+                    <span className="block text-sm font-bold" style={{ color: '#fff' }}>{quand}</span>
+                    <span className="block mt-1" style={{ color: '#CBD5E1' }}>{quoi}</span>
+                  </span>
                 </li>
               ))}
             </ol>
@@ -191,58 +219,66 @@ export default function Home() {
         </section>
 
         {/* ── 4. La façon de travailler ─────────────────────────────── */}
-        <section className="border-b border-encre/10">
-          <div className="conteneur py-16 md:py-24">
-            <Etiquette>Comment je travaille</Etiquette>
-            <div className="grid md:grid-cols-3 gap-10 md:gap-12">
-              {principes.map((p) => (
-                <div key={p.titre} className="border-t-2 border-encre pt-6">
-                  <h3 className="text-2xl leading-tight">{p.titre}</h3>
-                  <p className="mt-4 leading-relaxed text-encre/70">{p.texte}</p>
-                </div>
-              ))}
-            </div>
+        <section className="enveloppe pb-16 md:pb-24">
+          <p className="etiquette">Comment je travaille</p>
+          <h2 className="mt-3 text-[clamp(1.8rem,3.4vw,2.6rem)] max-w-3xl">
+            Rien à apprendre, rien à ressaisir.
+          </h2>
+          <div className="mt-10 grid md:grid-cols-3 gap-4 md:gap-5">
+            {principes.map((p) => (
+              <div key={p.titre} className="carte p-6 md:p-7" data-teinte={p.teinte}>
+                <span className="picto-pale">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">{p.picto}</svg>
+                </span>
+                <h3 className="mt-5 text-lg">{p.titre}</h3>
+                <p className="mt-2.5 texte-2">{p.texte}</p>
+              </div>
+            ))}
           </div>
         </section>
 
         {/* ── 5. Le démarrage + contact ─────────────────────────────── */}
-        <section id="contact" className="scroll-mt-20">
-          <div className="conteneur py-16 md:py-24 grid lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-7">
-              <Etiquette>Pour être transparent</Etiquette>
-              <h2 className="text-[clamp(2rem,4vw,3rem)] leading-[1.08]">
+        <section id="contact" className="enveloppe pb-20 md:pb-28 scroll-mt-24">
+          <div className="grid lg:grid-cols-5 gap-5">
+            <div className="tuile lg:col-span-3" data-teinte="indigo" style={{ padding: 'clamp(28px, 4vw, 48px)' }}>
+              <p className="text-xs font-bold uppercase tracking-[0.12em] opacity-85">Pour être transparent</p>
+              <h2 className="mt-3 text-[clamp(1.8rem,3.4vw,2.6rem)]">
                 Je démarre. Je cherche trois agences du Bas-Rhin.
               </h2>
-              <p className="mt-8 text-lg leading-relaxed text-encre/75 max-w-xl">
+              <p className="mt-5 text-lg opacity-95 max-w-xl">
                 Pour ces trois agences, la mise en place est offerte. En échange, je vous
                 demande un retour honnête. Je passe 15 minutes à l'agence : si je ne vois
                 rien d'utile pour vous, je vous le dis, et je ne vous relance pas.
               </p>
             </div>
 
-            <div className="lg:col-span-5 border border-encre p-7 md:p-10 self-start">
-              <p className="font-titre font-semibold text-2xl">Clément Vierling</p>
-              <p className="mt-1 text-encre/60">ImmoPilot · La Wantzenau</p>
-              <div className="mt-8 flex flex-col gap-3">
-                <a
-                  href={TEL_LIEN}
-                  className="inline-flex justify-center items-center font-corps font-medium bg-encre text-blanc px-6 py-4 hover:bg-ardoise transition-colors"
-                >
-                  {TEL}
+            <div className="carte lg:col-span-2 p-7 md:p-9 flex flex-col">
+              <div className="flex items-center gap-3">
+                <span className="avatar" data-teinte="rose" style={{ width: 48, height: 48, flexBasis: 48, fontSize: 15 }} aria-hidden="true">
+                  CV
+                </span>
+                <span>
+                  <span className="block text-lg font-extrabold">Clément Vierling</span>
+                  <span className="block text-sm texte-3">ImmoPilot · La Wantzenau</span>
+                </span>
+              </div>
+              <div className="mt-7 flex flex-col gap-3">
+                <a href={TEL_LIEN} className="btn btn-plein">
+                  <IconeTel /> {TEL}
                 </a>
-                <a
-                  href={MAIL_LIEN}
-                  className="inline-flex justify-center items-center font-corps font-medium border border-encre px-6 py-4 hover:bg-encre hover:text-blanc transition-colors break-all"
-                >
+                <a href={MAIL_LIEN} className="btn btn-clair">
                   {MAIL}
                 </a>
               </div>
+              <p className="mt-5 text-sm texte-3">
+                15 minutes à l'agence ou en visio, quand ça vous arrange.
+              </p>
             </div>
           </div>
         </section>
       </main>
 
       <Footer />
-    </>
+    </div>
   )
 }
