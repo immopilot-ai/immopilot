@@ -5,9 +5,9 @@ import '../site.css'
 
 const TEL = '07 67 50 45 62'
 const TEL_LIEN = 'tel:+33767504562'
-const MAIL = 'clement@immopilot-ia.fr'
+const MAIL = 'immo_pilot@outlook.fr'
 const MAIL_LIEN =
-  'mailto:clement@immopilot-ia.fr?subject=' + encodeURIComponent("15 minutes à l'agence")
+  'mailto:immo_pilot@outlook.fr?subject=' + encodeURIComponent("15 minutes à l'agence")
 
 const taches = [
   {

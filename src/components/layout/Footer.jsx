@@ -10,8 +10,8 @@ export default function Footer() {
         </Link>
         <p>
           Clément Vierling · La Wantzenau (67) ·{' '}
-          <a href="mailto:clement@immopilot-ia.fr" className="hover:text-white transition-colors">
-            clement@immopilot-ia.fr
+          <a href="mailto:immo_pilot@outlook.fr" className="hover:text-white transition-colors">
+            immo_pilot@outlook.fr
           </a>
         </p>
         <Link to="/mentions-legales" className="hover:text-white transition-colors">
