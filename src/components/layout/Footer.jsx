@@ -5,8 +5,7 @@ export default function Footer() {
     <footer className="site pied" style={{ background: 'var(--encre)', color: 'rgba(255,255,255,.7)' }}>
       <div className="enveloppe py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-sm">
         <Link to="/" className="marque" style={{ color: '#fff' }} aria-label="ImmoPilot, accueil">
-          <span className="marque-carre" aria-hidden="true">IP</span>
-          <span className="marque-nom">ImmoPilot</span>
+          <img src="/logo-clair.png" alt="ImmoPilot" width="900" height="189" className="h-9 w-auto" />
         </Link>
         <p>
           Clément Vierling · La Wantzenau (67) ·{' '}

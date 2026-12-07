@@ -41,7 +41,7 @@ const principes = [
     teinte: 'indigo',
     titre: 'Je pars de ce que vous utilisez déjà',
     texte:
-      'Votre boîte mail, votre logiciel (Modelo, Netty, Hektor…), votre fichier Excel ou votre site. Rien de plus à remplir, aucun écran de plus à ouvrir.',
+      'Votre boîte mail, votre logiciel (Apimo, Hektor, Netty…), votre fichier Excel ou votre site. Rien de plus à remplir, aucun écran de plus à ouvrir.',
     picto: <path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />,
   },
   {
@@ -187,7 +187,7 @@ export default function Home() {
                 </div>
 
                 <div className="notif -left-3 sm:-left-24 top-24" role="img" aria-label="Notification : 3 anciens contacts correspondent au 3 pièces à Hœrdt">
-                  <span className="marque-carre" style={{ width: 34, height: 34, flexBasis: 34, fontSize: 12 }} aria-hidden="true">IP</span>
+                  <img src="/favicon.png" alt="" aria-hidden="true" width="34" height="34" className="shrink-0" style={{ width: 34, height: 34, borderRadius: 9 }} />
                   <span className="min-w-0">
                     <span className="flex justify-between text-[11px] font-semibold" style={{ color: '#64748B' }}>
                       <span>ImmoPilot</span><span>7:45</span>
