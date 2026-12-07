@@ -117,11 +117,15 @@ function useAnimations(telRef) {
 }
 
 export default function Home() {
+  // Palette choisie (aperçu) : ?palette=soleil | menthe | ciel
+  const palettes = ['soleil', 'menthe', 'ciel']
+  const demandee = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('palette') : null
+  const palette = palettes.includes(demandee) ? demandee : 'soleil'
   const telRef = useRef(null)
   useAnimations(telRef)
 
   return (
-    <div className="site min-h-screen">
+    <div className="site min-h-screen" data-palette={palette}>
       <a
         href="#contenu-principal"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] btn btn-plein"
@@ -129,18 +133,18 @@ export default function Home() {
         Aller au contenu
       </a>
 
-      <Header sombre />
+      <Header />
 
       <main id="contenu-principal">
         {/* ── 1. Accroche sombre ───────────────────────────────────── */}
-        <section className="sombre">
+        <section className="clair-hero">
           <div className="grille-fond" aria-hidden="true" />
-          <div className="halo" aria-hidden="true" style={{ width: 520, height: 520, right: '8%', top: '10%', background: 'rgba(47,107,255,.40)' }} />
-          <div className="halo" aria-hidden="true" style={{ width: 380, height: 380, right: '28%', bottom: '-10%', background: 'rgba(255,138,43,.16)' }} />
+          <div className="halo" aria-hidden="true" style={{ width: 520, height: 520, right: '8%', top: '10%', background: 'var(--h-halo-1)' }} />
+          <div className="halo" aria-hidden="true" style={{ width: 380, height: 380, right: '28%', bottom: '-10%', background: 'var(--h-halo-2)' }} />
 
           <div className="enveloppe relative grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center pt-14 md:pt-24 pb-20 md:pb-28">
             <div className="lg:col-span-7">
-              <span className="pastille-sombre entree">
+              <span className="pastille entree">
                 <span className="pastille-point" aria-hidden="true" />
                 Petites agences indépendantes du Bas-Rhin
               </span>
@@ -148,7 +152,7 @@ export default function Home() {
                 Moins de temps sur le suivi.{' '}
                 <span className="texte-degrade">Plus de temps pour vendre.</span>
               </h1>
-              <p className="mt-7 text-lg md:text-xl max-w-xl entree" style={{ '--delai': '200ms', color: '#CBD5E1' }}>
+              <p className="mt-7 text-lg md:text-xl max-w-xl entree h-texte-2" style={{ '--delai': '200ms' }}>
                 Je prends en charge les tâches qui vous prennent du temps sans faire vendre,
                 à partir de ce que vous utilisez déjà. Rien de plus à remplir.
               </p>
@@ -156,7 +160,7 @@ export default function Home() {
                 <a href={TEL_LIEN} className="btn btn-plein" style={{ padding: '16px 24px' }}>
                   <IconeTel /> Appeler Clément · {TEL}
                 </a>
-                <a href={MAIL_LIEN} className="btn btn-fantome" style={{ padding: '16px 24px' }}>
+                <a href={MAIL_LIEN} className="btn btn-clair" style={{ padding: '16px 24px' }}>
                   M'écrire
                 </a>
               </div>
@@ -176,7 +180,7 @@ export default function Home() {
                       </span>
                     </div>
                     <img
-                      src="/images/outil/mobile.webp"
+                      src={`/images/outil/mobile-${palette}.webp`}
                       width="600" height="1298"
                       alt="Écran « À appeler » sur téléphone : 7 personnes à appeler ce matin, avec un bouton Appeler"
                     />
@@ -194,7 +198,7 @@ export default function Home() {
                     <span className="block text-[12.5px] leading-snug" style={{ color: '#475569' }}>Nouveau 3 pièces à Hœrdt. Voir qui appeler.</span>
                   </span>
                 </div>
-                <figcaption className="mt-6 text-xs text-center" style={{ color: '#64748B' }}>
+                <figcaption className="mt-6 text-xs text-center h-texte-3">
                   Écran réel, agence et contacts fictifs.
                 </figcaption>
               </figure>
@@ -202,10 +206,10 @@ export default function Home() {
           </div>
 
           {/* Bandeau défilant */}
-          <div className="relative border-t overflow-hidden py-5" style={{ borderColor: 'rgba(255,255,255,.08)' }} aria-hidden="true">
+          <div className="relative border-t overflow-hidden py-5 bandeau-filet" aria-hidden="true">
             <div className="defile">
               {[...bandeau, ...bandeau].map((t, i) => (
-                <span key={i} className="flex items-center gap-8 pr-8 text-sm md:text-base font-semibold whitespace-nowrap" style={{ color: '#94A3B8' }}>
+                <span key={i} className="flex items-center gap-8 pr-8 text-sm md:text-base font-semibold whitespace-nowrap h-texte-2">
                   {t}
                   <span className="w-1.5 h-1.5 rounded-full" style={{ background: 'var(--indigo)' }} />
                 </span>
@@ -245,11 +249,11 @@ export default function Home() {
 
         {/* ── 3. L'exemple ──────────────────────────────────────────── */}
         <section className="enveloppe pb-20 md:pb-28">
-          <div className="bande-sombre p-8 md:p-14 grid lg:grid-cols-5 gap-10 lg:gap-12" data-apparait>
+          <div className="bande-claire p-8 md:p-14 grid lg:grid-cols-5 gap-10 lg:gap-12" data-apparait>
             <div className="lg:col-span-2">
-              <p className="etiquette" style={{ color: '#8FB0FF' }}>Un exemple concret</p>
+              <p className="etiquette">Un exemple concret</p>
               <h2 className="mt-3 text-[clamp(2rem,4.2vw,3.2rem)]">Le 3 pièces à Hœrdt.</h2>
-              <p className="mt-4 text-lg" style={{ color: '#94A3B8' }}>
+              <p className="mt-4 text-lg texte-2">
                 Le genre de vente qu'on rate sans s'en rendre compte.
               </p>
             </div>
@@ -261,14 +265,14 @@ export default function Home() {
               ].map(([quand, quoi], i) => (
                 <li
                   key={quand}
-                  className="etape-sombre flex gap-4 p-5"
+                  className="etape-claire flex gap-4 p-5"
                   data-apparait
                   style={{ '--delai': `${150 + i * 120}ms` }}
                 >
                   <span className="num-carre shrink-0" data-teinte={['indigo', 'orange', 'emeraude'][i]}>{i + 1}</span>
                   <span>
-                    <span className="block font-bold" style={{ color: '#fff' }}>{quand}</span>
-                    <span className="block mt-1 text-[16px]" style={{ color: '#CBD5E1' }}>{quoi}</span>
+                    <span className="block font-bold">{quand}</span>
+                    <span className="block mt-1 text-[16px] texte-2">{quoi}</span>
                   </span>
                 </li>
               ))}
@@ -304,26 +308,26 @@ export default function Home() {
         </section>
 
         {/* ── 5. Contact ────────────────────────────────────────────── */}
-        <section id="contact" className="sombre scroll-mt-16">
-          <div className="halo" aria-hidden="true" style={{ width: 560, height: 560, left: '-10%', top: '-30%', background: 'rgba(47,107,255,.35)' }} />
-          <div className="halo" aria-hidden="true" style={{ width: 420, height: 420, right: '-5%', bottom: '-30%', background: 'rgba(255,138,43,.14)' }} />
+        <section id="contact" className="clair-hero scroll-mt-16">
+          <div className="halo" aria-hidden="true" style={{ width: 560, height: 560, left: '-10%', top: '-30%', background: 'var(--h-halo-1)' }} />
+          <div className="halo" aria-hidden="true" style={{ width: 420, height: 420, right: '-5%', bottom: '-30%', background: 'var(--h-halo-2)' }} />
           <div className="enveloppe relative py-20 md:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7" data-apparait>
-              <p className="etiquette" style={{ color: '#8FB0FF' }}>On en parle ?</p>
+              <p className="etiquette">On en parle ?</p>
               <h2 className="mt-3 text-[clamp(2.2rem,4.6vw,3.8rem)]">
                 15 minutes à l'agence.{' '}
                 <span className="texte-degrade">Une réponse franche.</span>
               </h2>
-              <p className="mt-6 text-lg md:text-xl max-w-xl" style={{ color: '#CBD5E1' }}>
+              <p className="mt-6 text-lg md:text-xl max-w-xl h-texte-2">
                 Je regarde comment vous travaillez et je vous dis si je peux vous faire gagner
                 du temps. Si je ne vois rien d'utile, je vous le dis, et je ne vous relance pas.
               </p>
             </div>
 
             <div
-              className="lg:col-span-5 p-7 md:p-9"
+              className="lg:col-span-5 p-7 md:p-9 carte-contact"
               data-apparait
-              style={{ '--delai': '120ms', background: 'rgba(255,255,255,.06)', border: '1px solid rgba(255,255,255,.12)', borderRadius: 24, backdropFilter: 'blur(12px)' }}
+              style={{ '--delai': '120ms' }}
             >
               <div className="flex items-center gap-4">
                 <img
@@ -331,22 +335,22 @@ export default function Home() {
                   width="480" height="480"
                   alt="Clément Vierling"
                   className="shrink-0 object-cover"
-                  style={{ width: 96, height: 96, borderRadius: 22, boxShadow: '0 0 0 3px rgba(255,255,255,.12)' }}
+                  style={{ width: 96, height: 96, borderRadius: 22, boxShadow: '0 10px 24px -10px rgba(15,23,42,.35)' }}
                 />
                 <span>
                   <span className="block text-xl font-extrabold">Clément Vierling</span>
-                  <span className="block text-sm" style={{ color: '#94A3B8' }}>ImmoPilot · La Wantzenau</span>
+                  <span className="block text-sm texte-3">ImmoPilot · La Wantzenau</span>
                 </span>
               </div>
               <div className="mt-7 flex flex-col gap-3">
                 <a href={TEL_LIEN} className="btn btn-plein" style={{ padding: '16px 20px' }}>
                   <IconeTel /> {TEL}
                 </a>
-                <a href={MAIL_LIEN} className="btn btn-fantome" style={{ padding: '16px 20px' }}>
+                <a href={MAIL_LIEN} className="btn btn-clair" style={{ padding: '16px 20px' }}>
                   {MAIL}
                 </a>
               </div>
-              <p className="mt-5 text-sm" style={{ color: '#94A3B8' }}>
+              <p className="mt-5 text-sm texte-3">
                 À l'agence ou en visio, quand ça vous arrange.
               </p>
             </div>

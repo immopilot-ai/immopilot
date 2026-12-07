@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 export default function Footer() {
   return (
-    <footer className="site" style={{ background: 'var(--rail)', color: '#94A3B8' }}>
+    <footer className="site pied" style={{ background: 'var(--encre)', color: 'rgba(255,255,255,.7)' }}>
       <div className="enveloppe py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-sm">
         <Link to="/" className="marque" style={{ color: '#fff' }} aria-label="ImmoPilot, accueil">
           <span className="marque-carre" aria-hidden="true">IP</span>

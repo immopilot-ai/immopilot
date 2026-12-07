@@ -173,3 +173,52 @@
 .etiquette { color: var(--indigo-fonce); }
 .ecran, .statut { background: #F6F4EF; }
 .grille-fond { background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); }
+
+/* ── Palettes claires et joyeuses (v5) : ?palette=soleil | menthe | ciel ── */
+[data-palette] { background: var(--fond); }
+[data-palette="soleil"] {
+  --fond: #FFF9F1; --encre: #1D2433; --encre-2: #4B5563; --encre-3: #8A8F99; --filet: #F1E6D6;
+  --h-fond: #FFF0DC; --h-texte: #1D2433; --h-texte-2: #4B5563; --h-accent: #F2542D;
+  --h-halo-1: rgba(255,197,49,.55); --h-halo-2: rgba(255,107,74,.28);
+  --b-fond: #FFE3A3; --primaire: #F2542D; --primaire-pale: #FFE5DC;
+  --action: #FFC531; --action-survol: #FFD15C; --action-texte: #1D2433; --action-ombre: rgba(242,150,20,.45);
+  --indigo: #F2542D; --indigo-fonce: #D9431F; --indigo-pale: #FFE5DC;
+  --ciel: #2E86DE; --ciel-pale: #E1EFFC; --orange: #FFB020; --orange-pale: #FFF1D1; --rose: #FF6F91; --rose-pale: #FFE3EA;
+  --deg-indigo: #F2542D; --deg-ciel: #2E86DE; --deg-orange: #FFB020; --deg-rose: #FF6F91; --deg-emeraude: #22B07D;
+}
+[data-palette="menthe"] {
+  --fond: #F6FBF8; --encre: #10302A; --encre-2: #3F5A53; --encre-3: #7D918B; --filet: #DCEDE5;
+  --h-fond: #DFF5EA; --h-texte: #10302A; --h-texte-2: #3F5A53; --h-accent: #0E9F6E;
+  --h-halo-1: rgba(16,185,129,.40); --h-halo-2: rgba(255,214,0,.40);
+  --b-fond: #C9EEDC; --primaire: #0E9F6E; --primaire-pale: #DDF4EA;
+  --action: #FFD43B; --action-survol: #FFDE66; --action-texte: #10302A; --action-ombre: rgba(230,180,0,.45);
+  --indigo: #0E9F6E; --indigo-fonce: #0A7F58; --indigo-pale: #DDF4EA;
+  --ciel: #1E9BD7; --ciel-pale: #DFF1FA; --orange: #FF9F1C; --orange-pale: #FFF0DA; --rose: #FF6B6B; --rose-pale: #FFE4E4;
+  --deg-indigo: #0E9F6E; --deg-ciel: #1E9BD7; --deg-orange: #FF9F1C; --deg-rose: #FF6B6B; --deg-emeraude: #0E9F6E;
+}
+[data-palette="ciel"] {
+  --fond: #F5F9FF; --encre: #0F2540; --encre-2: #44566E; --encre-3: #8192A8; --filet: #DCE7F5;
+  --h-fond: #E2EFFF; --h-texte: #0F2540; --h-texte-2: #44566E; --h-accent: #1E7BFF;
+  --h-halo-1: rgba(30,123,255,.30); --h-halo-2: rgba(255,199,0,.45);
+  --b-fond: #CFE3FF; --primaire: #1E7BFF; --primaire-pale: #E1EDFF;
+  --action: #FFC700; --action-survol: #FFD43D; --action-texte: #0F2540; --action-ombre: rgba(230,170,0,.45);
+  --indigo: #1E7BFF; --indigo-fonce: #0E62D9; --indigo-pale: #E1EDFF;
+  --ciel: #00A3C4; --ciel-pale: #DDF5FA; --orange: #FF8A00; --orange-pale: #FFEBD1; --rose: #FF5C8A; --rose-pale: #FFE2EB;
+  --deg-indigo: #1E7BFF; --deg-ciel: #00A3C4; --deg-orange: #FF8A00; --deg-rose: #FF5C8A; --deg-emeraude: #16A86B;
+}
+[data-palette] .clair-hero { background: var(--h-fond); color: var(--h-texte); position: relative; overflow: hidden; }
+[data-palette] .clair-hero .grille-fond { background-image: linear-gradient(rgba(15,23,42,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,.05) 1px, transparent 1px); }
+[data-palette] .h-texte-2 { color: var(--h-texte-2); }
+[data-palette] .h-texte-3 { color: var(--encre-3); }
+[data-palette] .texte-degrade { color: var(--h-accent); }
+[data-palette] .etiquette { color: var(--primaire); }
+[data-palette] .btn-plein { background: var(--action); color: var(--action-texte); box-shadow: 0 12px 26px -12px var(--action-ombre); }
+[data-palette] .btn-plein:hover { background: var(--action-survol); }
+[data-palette] .marque-carre { background: var(--primaire); box-shadow: none; }
+[data-palette] .barre-site { background: color-mix(in srgb, var(--h-fond) 92%, transparent); border-bottom-color: rgba(15,23,42,.06); }
+[data-palette] .bande-claire { background: var(--b-fond); border-radius: 28px; }
+[data-palette] .etape-claire { background: #fff; border-radius: 16px; box-shadow: var(--ombre-1); }
+[data-palette] .carte-contact { background: #fff; border: 1px solid var(--filet); border-radius: 24px; box-shadow: 0 24px 60px -28px rgba(15,23,42,.25); }
+[data-palette] .bandeau-filet { border-color: rgba(15,23,42,.08); }
+[data-palette] .telephone { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18), inset 0 0 0 5px #0A0B0E, 0 50px 90px -35px rgba(15,23,42,.55); }
+[data-palette] .pied { background: var(--encre); color: rgba(255,255,255,.7); }
