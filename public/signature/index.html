@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Signature mail · ImmoPilot</title>
+<style>
+  body { margin: 0; background: #F6FBF8; font-family: Arial, Helvetica, sans-serif; color: #10302A; }
+  .page { max-width: 720px; margin: 48px auto; padding: 0 20px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p.aide { color: #3F5A53; margin: 0 0 24px; font-size: 15px; line-height: 1.5; }
+  .cadre { background: #fff; border: 1px solid #DCEDE5; border-radius: 16px; padding: 28px; }
+  button { margin-top: 20px; background: #FFD43B; color: #10302A; border: 0; border-radius: 12px; padding: 14px 22px; font-weight: 700; font-size: 15px; cursor: pointer; }
+  #ok { margin-left: 12px; color: #0E9F6E; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Signature mail ImmoPilot</h1>
+  <p class="aide">Cliquez sur « Copier la signature », puis collez-la dans Outlook (Paramètres → Courrier → Composer et répondre → Signature électronique).</p>
+
+  <div class="cadre">
+    <!-- Signature : tableaux et styles en ligne uniquement, pour Outlook et Gmail -->
+    <div id="signature">
+<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#10302A;">
+  <tr>
+    <td valign="top" style="padding:0 16px 0 0;">
+      <img src="https://immopilot-ia.fr/signature/photo.png" width="88" height="88" alt="Clément Vierling" style="display:block;width:88px;height:88px;border:0;">
+    </td>
+    <td valign="top" style="border-left:3px solid #0E9F6E;padding:0 0 0 16px;">
+      <div style="font-size:17px;font-weight:bold;line-height:22px;color:#10302A;">Clément Vierling</div>
+      <div style="font-size:13px;line-height:20px;color:#0E9F6E;font-weight:bold;">Fondateur · ImmoPilot</div>
+      <div style="font-size:13px;line-height:20px;color:#3F5A53;padding-top:6px;">
+        <a href="tel:+33767504562" style="color:#10302A;text-decoration:none;">07 67 50 45 62</a><br>
+        <a href="mailto:immo_pilot@outlook.fr" style="color:#10302A;text-decoration:none;">immo_pilot@outlook.fr</a><br>
+        <a href="https://immopilot-ia.fr" style="color:#0E9F6E;text-decoration:none;font-weight:bold;">immopilot-ia.fr</a> · La Wantzenau
+      </div>
+      <table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;margin-top:10px;">
+        <tr>
+          <td valign="middle" style="padding:0 14px 0 0;">
+            <a href="https://immopilot-ia.fr"><img src="https://immopilot-ia.fr/signature/logo.png" width="132" height="28" alt="ImmoPilot" style="display:block;width:132px;height:28px;border:0;"></a>
+          </td>
+          <td valign="middle" bgcolor="#FFD43B" style="background:#FFD43B;border-radius:8px;padding:6px 12px;">
+            <a href="tel:+33767504562" style="font-size:12px;font-weight:bold;color:#10302A;text-decoration:none;">15 min à l'agence ?</a>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+    </div>
+  </div>
+
+  <button type="button" id="copier">Copier la signature</button><span id="ok" hidden>Copiée. Collez-la dans Outlook.</span>
+</div>
+<script>
+  document.getElementById('copier').addEventListener('click', async function () {
+    var el = document.getElementById('signature');
+    var html = el.innerHTML;
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([el.innerText], { type: 'text/plain' })
+      })]);
+    } catch (e) {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      document.execCommand('copy'); s.removeAllRanges();
+    }
+    document.getElementById('ok').hidden = false;
+  });
+</script>
+</body>
+</html>
