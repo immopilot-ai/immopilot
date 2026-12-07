@@ -48,7 +48,7 @@ export default function MentionsLegales() {
                 Micro-entreprise / Auto-entrepreneur<br />
                 SIRET : 10298942300011<br />
                 Adresse : La Wantzenau, 67610, France<br />
-                Email : <a href="mailto:contact@immopilot-ia.fr" className={lienInline}>contact@immopilot-ia.fr</a>
+                Email : <a href="mailto:immo_pilot@outlook.fr" className={lienInline}>immo_pilot@outlook.fr</a>
               </p>
             </section>
 
@@ -78,7 +78,7 @@ export default function MentionsLegales() {
                 Conformément au Règlement Général sur la Protection des Données (RGPD) et à la
                 loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification
                 et de suppression de vos données. Pour exercer ce droit :{' '}
-                <a href="mailto:contact@immopilot-ia.fr" className={lienInline}>contact@immopilot-ia.fr</a>
+                <a href="mailto:immo_pilot@outlook.fr" className={lienInline}>immo_pilot@outlook.fr</a>
               </p>
             </section>
 
