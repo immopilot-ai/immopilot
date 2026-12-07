@@ -135,8 +135,8 @@ export default function Home() {
         {/* ── 1. Accroche sombre ───────────────────────────────────── */}
         <section className="sombre">
           <div className="grille-fond" aria-hidden="true" />
-          <div className="halo" aria-hidden="true" style={{ width: 520, height: 520, right: '8%', top: '10%', background: 'rgba(99,102,241,.45)' }} />
-          <div className="halo" aria-hidden="true" style={{ width: 380, height: 380, right: '28%', bottom: '-10%', background: 'rgba(236,72,153,.28)' }} />
+          <div className="halo" aria-hidden="true" style={{ width: 520, height: 520, right: '8%', top: '10%', background: 'rgba(47,107,255,.40)' }} />
+          <div className="halo" aria-hidden="true" style={{ width: 380, height: 380, right: '28%', bottom: '-10%', background: 'rgba(255,138,43,.16)' }} />
 
           <div className="enveloppe relative grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center pt-14 md:pt-24 pb-20 md:pb-28">
             <div className="lg:col-span-7">
@@ -247,7 +247,7 @@ export default function Home() {
         <section className="enveloppe pb-20 md:pb-28">
           <div className="bande-sombre p-8 md:p-14 grid lg:grid-cols-5 gap-10 lg:gap-12" data-apparait>
             <div className="lg:col-span-2">
-              <p className="etiquette" style={{ color: '#A5B4FC' }}>Un exemple concret</p>
+              <p className="etiquette" style={{ color: '#8FB0FF' }}>Un exemple concret</p>
               <h2 className="mt-3 text-[clamp(2rem,4.2vw,3.2rem)]">Le 3 pièces à Hœrdt.</h2>
               <p className="mt-4 text-lg" style={{ color: '#94A3B8' }}>
                 Le genre de vente qu'on rate sans s'en rendre compte.
@@ -265,7 +265,7 @@ export default function Home() {
                   data-apparait
                   style={{ '--delai': `${150 + i * 120}ms` }}
                 >
-                  <span className="num-carre shrink-0" data-teinte={['rose', 'orange', 'emeraude'][i]}>{i + 1}</span>
+                  <span className="num-carre shrink-0" data-teinte={['indigo', 'orange', 'emeraude'][i]}>{i + 1}</span>
                   <span>
                     <span className="block font-bold" style={{ color: '#fff' }}>{quand}</span>
                     <span className="block mt-1 text-[16px]" style={{ color: '#CBD5E1' }}>{quoi}</span>
@@ -305,11 +305,11 @@ export default function Home() {
 
         {/* ── 5. Contact ────────────────────────────────────────────── */}
         <section id="contact" className="sombre scroll-mt-16">
-          <div className="halo" aria-hidden="true" style={{ width: 560, height: 560, left: '-10%', top: '-30%', background: 'rgba(99,102,241,.40)' }} />
-          <div className="halo" aria-hidden="true" style={{ width: 420, height: 420, right: '-5%', bottom: '-30%', background: 'rgba(168,85,247,.30)' }} />
+          <div className="halo" aria-hidden="true" style={{ width: 560, height: 560, left: '-10%', top: '-30%', background: 'rgba(47,107,255,.35)' }} />
+          <div className="halo" aria-hidden="true" style={{ width: 420, height: 420, right: '-5%', bottom: '-30%', background: 'rgba(255,138,43,.14)' }} />
           <div className="enveloppe relative py-20 md:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7" data-apparait>
-              <p className="etiquette" style={{ color: '#A5B4FC' }}>On en parle ?</p>
+              <p className="etiquette" style={{ color: '#8FB0FF' }}>On en parle ?</p>
               <h2 className="mt-3 text-[clamp(2.2rem,4.6vw,3.8rem)]">
                 15 minutes à l'agence.{' '}
                 <span className="texte-degrade">Une réponse franche.</span>

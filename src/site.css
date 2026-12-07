@@ -140,3 +140,36 @@
   .notif, .entree, .defile { animation: none; }
   .js [data-apparait] { opacity: 1; transform: none; transition: none; }
 }
+
+/* ── Palette v4 : bleu nuit (confiance) + orange (action), sans violet ni dégradés ──
+   Bleu = couleur la plus associée à la confiance sur un site (Alberts & van der Geest, 2011).
+   Orange, complémentaire du bleu, réservé aux boutons pour qu'ils ressortent. */
+:root {
+  --fond: #F6F4EF; --encre: #0B1A2B; --encre-2: #3A4757; --encre-3: #7A8696;
+  --filet: #E7E3DA; --filet-fort: #D8D3C8;
+  --indigo: #2F6BFF; --indigo-fonce: #1F4FD1; --indigo-pale: #E7EEFF;
+  --rose: #0B1A2B; --rose-pale: #E6E9EE;
+  --orange: #F47B20; --orange-pale: #FDEEDF;
+  --ciel: #2F6BFF; --ciel-pale: #E7EEFF;
+  --deg-indigo: #2F6BFF; --deg-rose: #0B1A2B; --deg-orange: #F47B20; --deg-ciel: #1F4FD1; --deg-emeraude: #12A15F;
+  --emeraude: #12A15F;
+  --action: #FF8A2B; --action-survol: #FF9D4D;
+  --rail: #0B1A2B;
+  --ombre-indigo: 0 10px 24px -10px rgba(47,107,255,.6);
+}
+.site { color: var(--encre); }
+.sombre { background: #08131F; }
+.barre-site.barre-sombre { background: rgba(8,19,31,.94); }
+.btn-plein { background: var(--action); color: #0B1A2B; box-shadow: 0 10px 24px -10px rgba(255,138,43,.65); }
+.btn-plein:hover { background: var(--action-survol); }
+.mini-appeler { background: var(--indigo); }
+.marque-carre { background: var(--indigo); box-shadow: none; }
+.texte-degrade { background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--action); }
+.bande-sombre { background: #0B1A2B; }
+.bande-sombre::before { background: radial-gradient(circle, rgba(47,107,255,.35) 0%, rgba(47,107,255,0) 70%); }
+.telephone { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18), inset 0 0 0 5px #0A0B0E, 0 50px 100px -30px rgba(0,0,0,.8), 0 30px 60px -30px rgba(47,107,255,.5); }
+.tuile::before, .tuile::after { background: rgba(255,255,255,.08); }
+.num-carre { box-shadow: none; }
+.etiquette { color: var(--indigo-fonce); }
+.ecran, .statut { background: #F6F4EF; }
+.grille-fond { background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); }
