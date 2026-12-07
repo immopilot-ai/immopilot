@@ -218,6 +218,79 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ── 3 bis. L'outil en images ───────────────────────────────── */}
+        <section className="enveloppe pb-16 md:pb-24">
+          <p className="etiquette">Ce que vous voyez</p>
+          <h2 className="mt-3 text-[clamp(1.8rem,3.4vw,2.6rem)] max-w-3xl">
+            Chaque matin, la liste des gens à appeler.
+          </h2>
+          <p className="mt-4 text-lg texte-2 max-w-2xl">
+            Sur votre ordinateur ou votre téléphone. Un nom, la raison, un bouton pour
+            appeler ou envoyer un SMS déjà rédigé.
+          </p>
+
+          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <figure className="lg:col-span-9 min-w-0">
+              <div className="carte overflow-hidden" style={{ boxShadow: '0 30px 70px -24px rgba(15,23,42,.30)' }}>
+                <div className="flex items-center gap-1.5 px-4 py-3 border-b" style={{ borderColor: 'var(--filet)' }} aria-hidden="true">
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#F87171' }} />
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#FBBF24' }} />
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#34D399' }} />
+                </div>
+                <img
+                  src="/images/outil/a-appeler.webp"
+                  width="1600" height="1000" loading="lazy"
+                  alt="Écran « À appeler » : 7 personnes à appeler, avec pour chacune le bien à lui proposer et les boutons Appeler, SMS prêt et Écrire"
+                  className="block w-full h-auto"
+                />
+              </div>
+            </figure>
+            <figure className="hidden lg:block lg:col-span-3">
+              <div
+                className="overflow-hidden"
+                style={{ borderRadius: 32, border: '8px solid var(--rail)', boxShadow: '0 30px 70px -24px rgba(15,23,42,.40)' }}
+              >
+                <img
+                  src="/images/outil/mobile.webp"
+                  width="600" height="1051" loading="lazy"
+                  alt="Le même écran sur téléphone, avec le bouton Appeler en grand"
+                  className="block w-full h-auto"
+                />
+              </div>
+            </figure>
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+            {[
+              {
+                img: '/images/outil/pourquoi.webp', w: 1200, h: 557,
+                titre: 'Pourquoi cette personne ?',
+                texte: 'Critère par critère : sa recherche, le bien, ce qui colle. Vous restez juge.',
+                alt: 'Détail d\'un rapprochement : type, secteur, budget, pièces et surface comparés, tous validés',
+                teinte: 'emeraude',
+              },
+              {
+                img: '/images/outil/mes-biens.webp', w: 1200, h: 581,
+                titre: 'Vos biens, relus chaque matin',
+                texte: 'Nouveaux biens et baisses de prix repérés sur votre site, avec le nombre de personnes à prévenir.',
+                alt: 'Écran « Mes biens » : quatre biens en vente, nouveaux ou en baisse de prix, avec le nombre de personnes à prévenir',
+                teinte: 'indigo',
+              },
+            ].map((c) => (
+              <figure key={c.titre} className="carte overflow-hidden" data-teinte={c.teinte}>
+                <img src={c.img} width={c.w} height={c.h} loading="lazy" alt={c.alt} className="block w-full h-auto border-b" style={{ borderColor: 'var(--filet)' }} />
+                <figcaption className="p-6">
+                  <span className="block text-lg font-extrabold">{c.titre}</span>
+                  <span className="block mt-1.5 texte-2">{c.texte}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-4 text-xs texte-3">
+            Captures de l'outil avec une agence et des contacts fictifs.
+          </p>
+        </section>
+
         {/* ── 4. La façon de travailler ─────────────────────────────── */}
         <section className="enveloppe pb-16 md:pb-24">
           <p className="etiquette">Comment je travaille</p>
